@@ -5,28 +5,28 @@
 class FireballWrangler < Formula
   desc "Run and steer your AI coding agents from the terminal"
   homepage "https://fireballwrangler.com"
-  version "3.6.0"
+  version "3.8.0.165"
   license :cannot_represent
 
   on_macos do
     on_arm do
-      url "https://downloads.fireballenterprise.com/wrangler/cli/fireball-wrangler-3.6.0-macos-arm64.tar.gz"
-      sha256 "5f16a4a17aa2b348f80c872fed8dca3ff4fa2257499ee560819951dd77a9c702"
+      url "https://downloads.fireballenterprise.com/wrangler/cli/fireball-wrangler-3.8.0.165-macos-arm64.tar.gz"
+      sha256 "c86ce72637510099eaa58eddb16d1e121ca7e2a42196cb386bdccfb98f041470"
     end
     on_intel do
-      url "https://downloads.fireballenterprise.com/wrangler/cli/fireball-wrangler-3.6.0-macos-x86_64.tar.gz"
-      sha256 "58ec7e192f94e02969685d080d94faba22b67c3bc970a9cd49e51cbc6f94311f"
+      url "https://downloads.fireballenterprise.com/wrangler/cli/fireball-wrangler-3.8.0.165-macos-x86_64.tar.gz"
+      sha256 "25c500f73079676c239c1b25693db40d0a664575d13299c2f2e30824dc7f51b5"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://downloads.fireballenterprise.com/wrangler/cli/fireball-wrangler-3.6.0-linux-arm64.tar.gz"
-      sha256 "25e85972f9c4030c49db8eb671ea24564a557b9601254bd1a919d8a001de1ee2"
+      url "https://downloads.fireballenterprise.com/wrangler/cli/fireball-wrangler-3.8.0.165-linux-arm64.tar.gz"
+      sha256 "d180014b2839b4392e40aa3e1205aa7c77dbb495531672ef048cb7d2e60fed19"
     end
     on_intel do
-      url "https://downloads.fireballenterprise.com/wrangler/cli/fireball-wrangler-3.6.0-linux-x86_64.tar.gz"
-      sha256 "29e39287ad77956a0d7081cdf6dea954ae13a89d2251c97d82adc812f85440f7"
+      url "https://downloads.fireballenterprise.com/wrangler/cli/fireball-wrangler-3.8.0.165-linux-x86_64.tar.gz"
+      sha256 "a006e56b70044e3a37268168f9115d4d33cba4caef1236f581a32818fdfdda26"
     end
   end
 
@@ -49,12 +49,13 @@ class FireballWrangler < Formula
       Open the terminal UI with:
         wrangler
       Run the host in the background at login with:
-        brew services start fireball-wrangler
+        wrangler autostart on
       Don't start the service on a Mac that runs the Fireball Wrangler app: the app runs its own host.
     EOS
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin}/fireball-wrangler --version")
+    # The binary reports the Wrangler release (X.Y.Z); a terminal UI build adds .N to the formula version.
+    assert_match version.to_s.split(".").first(3).join("."), shell_output("#{bin}/fireball-wrangler --version")
   end
 end
