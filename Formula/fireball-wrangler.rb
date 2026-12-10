@@ -5,27 +5,27 @@
 class FireballWrangler < Formula
   desc "Run and steer your AI coding agents from the terminal"
   homepage "https://fireballwrangler.com"
-  version "3.9.2.173"
+  version "3.10.0.182"
   license :cannot_represent
 
   on_macos do
     on_arm do
-      url "https://downloads.fireballenterprise.com/wrangler/cli/fireball-wrangler-3.9.2.173-macos-arm64.tar.gz"
-      sha256 "6e4e32ffaab755bf69174c375b89213616d23bc13150e95029846f7a4003c407"
+      url "https://downloads.fireballenterprise.com/wrangler/cli/fireball-wrangler-3.10.0.182-macos-arm64.tar.gz"
+      sha256 "c416b1847e0333565e6c48967b6434ab9101a7b3340f28f513ac192f207a90c2"
     end
     on_intel do
-      url "https://downloads.fireballenterprise.com/wrangler/cli/fireball-wrangler-3.9.2.173-macos-x86_64.tar.gz"
-      sha256 "669cf6b7cc37688db08c0c00024762f45ff1cd5bb8e044550ffc0ff2f9b3b7a0"
+      url "https://downloads.fireballenterprise.com/wrangler/cli/fireball-wrangler-3.10.0.182-macos-x86_64.tar.gz"
+      sha256 "474dcad973fc74d04d3730183638a0518126387f2279bbbf29ee8f7484c23743"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://downloads.fireballenterprise.com/wrangler/cli/fireball-wrangler-3.9.2.173-linux-arm64.tar.gz"
+      url "https://downloads.fireballenterprise.com/wrangler/cli/fireball-wrangler-3.10.0.182-linux-arm64.tar.gz"
       sha256 "0d2c5a1640fd2981e13f0114b1ad26556efe44f7c60ef1a361cb20e0342fb069"
     end
     on_intel do
-      url "https://downloads.fireballenterprise.com/wrangler/cli/fireball-wrangler-3.9.2.173-linux-x86_64.tar.gz"
+      url "https://downloads.fireballenterprise.com/wrangler/cli/fireball-wrangler-3.10.0.182-linux-x86_64.tar.gz"
       sha256 "9df74bec82c7110f65160c5822194cfadf79736ce495ddae80b3953331c52128"
     end
   end
