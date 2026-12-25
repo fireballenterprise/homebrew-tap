@@ -5,51 +5,57 @@
 class FireballWrangler < Formula
   desc "Run and steer your AI coding agents from the terminal"
   homepage "https://fireballwrangler.com"
-  version "3.10.0.182"
+  version "3.18.8.202"
   license :cannot_represent
 
   on_macos do
     on_arm do
-      url "https://downloads.fireballenterprise.com/wrangler/cli/fireball-wrangler-3.10.0.182-macos-arm64.tar.gz"
-      sha256 "c416b1847e0333565e6c48967b6434ab9101a7b3340f28f513ac192f207a90c2"
+      url "https://downloads.fireballenterprise.com/wrangler/cli/fireball-wrangler-3.18.8.202-macos-arm64.tar.gz"
+      sha256 "7fe9a3a28ba5c2ed1800a55d0e3be7ef52fab4a32418b82179df676c18dcc0b6"
     end
     on_intel do
-      url "https://downloads.fireballenterprise.com/wrangler/cli/fireball-wrangler-3.10.0.182-macos-x86_64.tar.gz"
-      sha256 "474dcad973fc74d04d3730183638a0518126387f2279bbbf29ee8f7484c23743"
+      url "https://downloads.fireballenterprise.com/wrangler/cli/fireball-wrangler-3.18.8.202-macos-x86_64.tar.gz"
+      sha256 "a957bb5c92815f2d655db71293ab9e6c3113dcc72e8e3e39d024e4dfcba267ab"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://downloads.fireballenterprise.com/wrangler/cli/fireball-wrangler-3.10.0.182-linux-arm64.tar.gz"
-      sha256 "0d2c5a1640fd2981e13f0114b1ad26556efe44f7c60ef1a361cb20e0342fb069"
+      url "https://downloads.fireballenterprise.com/wrangler/cli/fireball-wrangler-3.18.8.202-linux-arm64.tar.gz"
+      sha256 "1353f2532918a1fcd90db8c706818a74b5904a21a69301a243a6225fed7a8df1"
     end
     on_intel do
-      url "https://downloads.fireballenterprise.com/wrangler/cli/fireball-wrangler-3.10.0.182-linux-x86_64.tar.gz"
-      sha256 "9df74bec82c7110f65160c5822194cfadf79736ce495ddae80b3953331c52128"
+      url "https://downloads.fireballenterprise.com/wrangler/cli/fireball-wrangler-3.18.8.202-linux-x86_64.tar.gz"
+      sha256 "38c5067c370d188b88c8d3f6ef39ec230b5f0f6bc5ec54109e367906529788b0"
     end
   end
 
+  # fireball_wrangler#1019: three names, each its own process: fireball-wranglerd (the engine), fireball-wrangler (the CLI and
+  # terminal UI, a link to the engine) and fireball-wrangler-mcp (the MCP bridge). The short `wrangler` is added only when no
+  # other program has that name (Cloudflare's npm `wrangler` does).
   def install
-    bin.install "fireball-wrangler"
-    # Called as `wrangler`, the binary opens the terminal UI.
-    bin.install_symlink "fireball-wrangler" => "wrangler"
+    bin.install "fireball-wranglerd", "fireball-wrangler-mcp"
+    bin.install_symlink "fireball-wranglerd" => "fireball-wrangler"
+    taken = which("wrangler", ORIGINAL_PATHS.join(File::PATH_SEPARATOR))
+    # Ours already (an older version of this formula linked it): keep it.
+    ours = taken && taken.realpath.to_s.start_with?("#{HOMEBREW_CELLAR}/fireball-wrangler/")
+    bin.install_symlink "fireball-wranglerd" => "wrangler" if taken.nil? || ours
   end
 
-  # `brew services start fireball-wrangler`: the headless host at login.
+  # `brew services start fireball-wrangler`: the engine at login.
   service do
-    run [opt_bin/"fireball-wrangler", "serve"]
+    run [opt_bin/"fireball-wranglerd"]
     keep_alive true
-    log_path var/"log/fireball-wrangler.log"
-    error_log_path var/"log/fireball-wrangler.log"
+    log_path var/"log/fireball-wranglerd.log"
+    error_log_path var/"log/fireball-wranglerd.log"
   end
 
   def caveats
     <<~EOS
       Open the terminal UI with:
-        wrangler
-      Run the host in the background at login with:
-        wrangler autostart on
+        fireball-wrangler        (or wrangler, when nothing else has that name)
+      Run the engine in the background at login with:
+        fireball-wrangler autostart on
       Don't start the service on a Mac that runs the Fireball Wrangler app: the app runs its own host.
     EOS
   end

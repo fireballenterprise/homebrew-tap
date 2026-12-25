@@ -16,7 +16,7 @@ cask "fireball-wrangler-app" do
 
   app "Fireball Wrangler.app"
 
-  # ~/.fireball_wrangler (agents, accounts) stays: the fireball-wrangler formula's host shares it.
+  # ~/.fireball/wrangler (agents, accounts) stays: the fireball-wrangler formula's host shares it.
   zap trash: [
     "~/Library/Caches/com.fireballenterprise.wrangler.mac",
     "~/Library/HTTPStorages/com.fireballenterprise.wrangler.mac",
